@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Random Poem Generator</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      background:linear-gradient(yellow,pink,orange);
+      max-width: 700px;
+      width: 100%;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .poem-box {
+      margin: 20px 0;
+      
+      padding: 15px;
+      border-left: 4px solid #764ba2;
+      background: #f9f9f9;
+      text-align: left;
+      white-space: pre-line;
+      line-height: 1.6;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    #poem{
+        background:linear-gradient(blue,yellow,gray);
+    }
+    h2{
+        color: brown;
+    }
+
+    .author {
+      margin-top: 10px;
+      font-style: italic;
+      color: #555;
+      text-align: right;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: #764ba2;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5a3b91;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 22px;
+      }
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📜 Random Poem Generator</h1>
+    <h2>.........UMME RESHMA</h2>
+
+    <div class="poem-box" id="poem">
+      Click the button to generate a poem...
+    </div>
+
+    <div class="author" id="author"></div>
+
+    <button onclick="getPoem()">Generate Poem</button>
+  </div>
+
+  <script>
+    async function getPoem() {
+      const poemBox = document.getElementById("poem");
+      const authorBox = document.getElementById("author");
+
+      poemBox.textContent = "Loading poem...";
+      authorBox.textContent = "";
+
+      try {
+        const res = await fetch("https://poetrydb.org/random");
+        const data = await res.json();
+
+        const poem = data[0];
+        poemBox.textContent = poem.lines.join("\n");
+        authorBox.textContent = "— " + poem.author;
+
+      } catch (error) {
+        poemBox.textContent = "Failed to load poem. Please try again.";
+      }
+    }
+  </script>
+
+</body>
+</html>
